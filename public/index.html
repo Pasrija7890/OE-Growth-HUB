@@ -1063,7 +1063,7 @@ document.addEventListener('click',e=>{const b=document.querySelector('.bell.open
 const bellH=()=>{const L=tasks();return `<div class="bell"><button aria-label="Notifications, ${L.length} pending" onclick="bellT(event)">${SV('<path d="M6 16V11a6 6 0 0112 0v5l2 2H4z"/><path d="M10 20a2 2 0 004 0"/>').replace('width="26" height="26"','width="30" height="30"')}${L.length?`<span class="bdg">${L.length}</span>`:''}</button><div class="bp"><h4>Notifications · ${L.length} pending</h4><div class="tl2">${L.map(x=>`<button class="ti2" onclick="document.querySelector('.bell').classList.remove('open');${x.ap?`go('apv')`:`go('${x.go}')`}"><span class="tico" style="width:34px;height:34px;background:${x.c}">${ico(x.i,18).replace('currentColor','#fff')}</span><span><b style="display:block;font-size:14px">${esc(x.t)}</b><span class="mut" style="font-size:12px">${esc(x.s)}</span></span></button>`).join('')||'<p class="mut" style="padding:14px 16px;margin:0">You are all caught up.</p>'}</div></div></div>`};
 const SH11=shell;shell=function(){return SH11().replace('<button class="ph"',bellH()+'<button class="ph"')};
 /* home */
-const HX11=homeX;homeX=function(){let h=HX11();h=h.replace(/(<div class="hero">[\s\S]*?)(<div class="hm">)/,(m0,x,y)=>x+'<div style="width:min(100%,480px);margin:0 auto -8px;pointer-events:none">'+SCN.ride()+'</div>'+y);
+const HX11=homeX;homeX=function(){let h=HX11();h=h.replace(/(<div class="hero">[\s\S]*?)(<div class="hm">)/,(m0,x,y)=>x+'<div style="width:min(100%,370px);margin:0 auto -6px;pointer-events:none">'+SCN.ride()+'</div>'+y);
 const i=h.indexOf('<h2 class="sec"');const mid=`<div class="h2c">${taskCard()}<div>${moodCard()}${wallPeek()}</div></div>`;return i>=0?h.slice(0,i)+mid+h.slice(i):h+mid};
 const wallPeek=()=>{const L=D.posts.filter(p=>p.status==='Live').slice(-2).reverse();return `<div class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><h3 style="margin:0">Vibes wall</h3><button class="ghost" onclick="go('wall')">Open</button></div>${L.map(p=>{const a=pAuthor(p);return `<div class="tsk"><span class="ph">${phH(a)}</span><div class="tx2"><b>${esc(a.name)}</b><span>${esc(p.text.slice(0,80))}</span></div></div>`}).join('')||'<p class="mut" style="margin:0">Share good work, appreciate a colleague or wish a birthday.</p>'}</div>`};
 /* login page: Growth Hub */
@@ -1117,6 +1117,171 @@ Object.values(TL).forEach(G=>G.forEach(g=>{g[0]=TCs(g[0]);g[1].forEach(x=>{x[2]=
 R();
 </script>
 <script>
+/* v17: compact sizing like a normal website, icon strip without sideways scroll, employee 360 side panel, education field */
+(()=>{const s=document.createElement('style');s.textContent=`
+body{font-size:14px}
+button{padding:8px 14px;font-size:14px}input,select,textarea{font-size:15px}
+.sxh{padding:8px 20px;gap:16px}.sxh .lgo img{height:40px}.tn button{font-size:14px;padding:8px 13px}.wl .w{font-size:14px}.ph{width:38px;height:38px}.pwr svg{width:24px;height:24px}.bell>button svg{width:24px;height:24px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));overflow:visible;gap:2px;margin:10px 20px 0;padding:8px}
+.qs button{max-width:none;flex:none;font-size:12.5px;gap:5px;padding:6px 4px;line-height:1.25}.qs button svg{width:21px;height:21px}
+.tk{margin:10px 20px 0}.tk .tl{font-size:12.5px;padding:0 12px}.tki{font-size:13px;padding:6px 12px;gap:9px}.tki .ic2{width:30px;height:30px}.tki .nmx{padding:5px 20px 5px 10px}.tki .sc{padding:4px 10px}
+.mw{padding:16px 20px 60px}
+.hx{gap:14px;margin-bottom:16px}.hero{padding:20px 22px;min-height:0}.hero h1{font-size:26px}.hero p{font-size:14px}.hero .hk{padding:7px 10px;min-width:80px}.hero .hk b{font-size:17px}.hero .hk span{font-size:12px}
+.pc h3{font-size:16px;padding:11px}.pc .it{padding:11px}.pc .it .d{font-size:17px}.pc .it .n{font-size:15px}.pc .it .s{font-size:13px}
+.card{padding:14px 16px}.card h3{font-size:16px}.mw h1{font-size:24px!important;line-height:1.2}
+.bnr{padding:10px 18px;margin-bottom:14px;grid-template-columns:minmax(0,1fr) minmax(0,300px)}.bnr .bs svg{max-height:115px}.bnr p{font-size:13.5px}
+.kpis{gap:10px;margin-bottom:14px}.kpi{padding:10px 12px}.kpi b{font-size:21px}.kpi b.sm{font-size:15px}.kpi span{font-size:12px}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.tile{padding:12px 14px;font-size:15px;gap:12px}.tile small{font-size:12.5px}.tile .ic{width:40px;height:40px}.tile .ic svg{width:21px;height:21px}
+.tsk{padding:8px 2px}.tsk .ph,.tico{width:36px;height:36px}.tsk .tx2 b{font-size:14px}.tsk .tx2 span{font-size:12.5px}
+.mood svg{width:42px;height:42px}.sc2{min-height:110px;padding:14px}.sc2 b{font-size:16px}
+table{font-size:13px}.steps h4{font-size:14.5px}.steps p{font-size:13px}.steps .n{width:30px;height:30px;font-size:13px}.steps li{grid-template-columns:30px minmax(0,1fr);padding-bottom:14px}.steps li:before{left:14px}
+.bars{height:120px}
+.e3g{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}.e3s{position:sticky;top:76px;text-align:center}.e3s .big{width:110px;height:110px;border-radius:50%;margin:4px auto 10px;overflow:hidden;background:var(--g1);display:grid;place-items:center;font-size:42px;color:var(--mut);box-shadow:0 0 0 3px var(--blu)}.e3s .big img{width:100%;height:100%;object-fit:cover}
+.e3s dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;text-align:left;margin:12px 0 0;font-size:13px}.e3s dt{color:var(--mut)}.e3s dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:1000px){.e3g{grid-template-columns:minmax(0,1fr)}.e3s{position:static}}`;document.head.appendChild(s)})();
+/* education field */
+PF.splice(PF.length-3,0,['edu','Education / qualification']);PCOL.splice(9,0,['edu','Education']);
+REP.emp.c.push(['edu','Education',e=>e.edu||'']);
+(()=>{let ch=0;const Ed=['ITI Fitter','Diploma Mechanical','ITI Electrician','12th Science','Diploma Electrical','ITI Turner'];D.emps.forEach((e,i)=>{if(e.edu===undefined&&/^E1(0[1-9]|1[0-3])$/.test(e.id)){e.edu=Ed[i%Ed.length];ch=1}});if(ch)save()})();
+const PFW=f=>()=>f().replace('<label>Mobile no<input id="pf_mobile"',()=>{const e=nm(me.role==='emp'?me.id:v9e)||{},ed=me.role==='emp'||['admin','trainer'].includes(me.role);return `<label>Education / qualification<input id="pf_edu" value="${esc(e.edu)}" placeholder="e.g. ITI Fitter, Diploma Mechanical" ${ed?'':'readonly'}></label><label>Mobile no<input id="pf_mobile"`});
+MODS.prof=PFW(MODS.prof);MODS.pf=PFW(MODS.pf);
+const PS17=pfSave;pfSave=function(id){const e=nm(id),x=$('pf_edu');if(e&&x)e.edu=x.value.trim();PS17(id)};
+const EF17=empForm;empForm=function(e){return EF17(e).replace('<label>Grade<input id="xg"',`<label>Education / qualification<input id="xedu" value="${esc(e.edu)}"></label><label>Grade<input id="xg"`)};
+const SE17=saveEmp;saveEmp=function(){const e=nm(eid),x=$('xedu');const v0=x?x.value.trim():null;SE17();if(e&&v0!==null&&e.edu!==v0){e.edu=v0;save()}};
+/* employee 360: details panel on the right */
+const E17=MODS.e360;MODS.e360=()=>{const e=nm(v9e),h=E17();if(!e)return h;const r=(k,v)=>`<dt>${k}</dt><dd>${v||'-'}</dd>`,p=pct(e);
+return `<div class="e3g"><div>${h}</div><aside class="card e3s"><div class="big">${phH(e,1)}</div><b style="font-size:17px">${esc(e.name)}</b><p class="mut" style="margin:2px 0 6px">${esc(e.id)} · ${esc(e.desig||'Operating Engineer')}</p>${lvB(e)}
+<div style="margin:12px 0 0;text-align:left"><div class="row" style="justify-content:space-between;margin:0 0 4px;font-size:13px"><span>Profile complete</span><b>${p}%</b></div><div class="pbar"><i style="width:${p}%"></i></div></div>
+<dl>${r('Employee code',esc(e.id))}${r('Date of joining',esc(e.doj))}${r('Education',esc(e.edu))}${r('Department',esc(e.dept))}${r('Line',esc(e.line))}${r('Grade',esc(e.grade))}${r('Reports to',esc(e.sup))}${r('Date of birth',esc(e.dob))}${r('Blood group',esc(e.blood))}${r('Mobile',esc(e.mobile))}${r('Email',esc(e.email))}${r('Emergency',e.emno?esc(e.emn||'')+' '+esc(e.emno):'')}${r('Address',esc(e.cadr))}</dl>
+${['admin','trainer'].includes(me.role)?`<button class="ghost" style="width:100%;margin-top:12px" onclick="go('pf')">Edit details</button>`:''}</aside></div>`};
+R();
+</script>
+<script>
+/* v18: Proficiency Levels PL1 to PL4 after L2: trainings per level, mandatory test for PL2, PL3, PL4, due dates */
+const PLD={2:6,3:12,4:24};
+const plT=n=>D.trs.filter(t=>+t.pl===n).sort((a,b)=>(a.ord||0)-(b.ord||0));
+const plTest=n=>D.tests.find(t=>+t.plt===n);
+const trDone=(e,id)=>D.tra.some(a=>a.emp===e.id&&a.tr===id&&a.status==='Completed');
+const plDue=e=>{if(!e.pl||e.pl>=4)return null;const b=(e.pld||{})['PL'+e.pl];if(!b)return null;const d=addM(b,PLD[e.pl+1]),n=Math.round((new Date(d)-new Date(today()))/864e5);return{d,n,l:'PL'+(e.pl+1)}};
+const plB=e=>e.pl?` <span class="lv" style="background:#efe7ff;color:#6d28d9">PL${e.pl}</span>`:'';
+function ensurePL(){if(!D.emps||!D.trs||!D.tests)return;let ch=0;const t0=today();
+const PT={1:['Basic machine operation and SOP','5S and workplace organisation','Quality basics and gauge handling','Safety and PPE refresher'],
+2:['Process parameters and machine setup','First piece inspection and SPC basics','Autonomous maintenance (TPM)','Poka-yoke and error proofing','Problem solving with 5 Why'],
+3:['Changeover and SMED','Root cause analysis: fishbone and 8D basics','Multi-skilling on a second process','Line balancing and cycle time','Coaching new joiners on the job'],
+4:['Advanced troubleshooting','Process capability and control plans','Lean and value stream mapping','Leading Kaizen projects','Shift handling and team leadership']};
+Object.entries(PT).forEach(([n,L])=>L.forEach((t,i)=>{const id='PL'+n+'T'+(i+1);if(!D.trs.some(x=>x.id===id)){D.trs.push({id,title:'PL'+n+': '+t,test:'',mode:'Physical',pl:+n,ord:i+1});ch=1}}));
+const Q=(...a)=>a.map(x=>({q:x[0],o:x.slice(1,5),a:x[5]}));
+const PQ={2:['PL2 Proficiency Test',Q(['A standard operating procedure tells you:','The exact steps to do the job safely and right','Lunch timing','Salary','Holiday list',0],['Before running a new batch you check:','First piece against the drawing or control plan','Nothing','Only the colour','Only the weight',0],['A worn gauge should be:','Reported and sent for calibration','Used anyway','Hidden','Thrown',0],['5S Sort means:','Remove what is not needed','Paint walls','Buy tools','Count parts',0],['If a guard is missing you:','Stop and inform the supervisor','Run faster','Ignore it','Remove more guards',0],['Gauge R and R checks:','If the measuring system is reliable','Operator salary','Machine colour','Shift timing',0])],
+3:['PL3 Proficiency Test',Q(['Autonomous maintenance means:','Operators clean, inspect and lubricate their machines','Only maintenance touches machines','Nobody checks machines','Buying new machines',0],['SPC chart point outside limits means:','Investigate the special cause','Ignore it','Delete the point','Change the limits',0],['Poka-yoke is:','Mistake proofing','A tool brand','A break','A report',0],['5 Why helps to:','Reach the root cause','Blame someone','Write faster','Skip checks',0],['Setup parameters should be changed:','Only as per approved SOP','Anytime','By visitors','Never recorded',0],['A good first piece record shows:','Date, checks done, result and sign','Only a tick','Nothing','Only the name',0])],
+4:['PL4 Proficiency Test',Q(['SMED aims to:','Reduce changeover time','Increase stock','Add inspection','Slow the line',0],['8D is used for:','Structured problem solving of a defect','Salary review','Shift plan','Painting',0],['Line balancing reduces:','Idle time and bottlenecks','Safety','Quality','Training',0],['Cpk above 1.33 usually means:','A capable process','An unsafe process','A stopped process','No data',0],['When coaching a new joiner you:','Explain, show, let them do, then check','Only tell','Only watch','Skip safety',0],['Value stream mapping shows:','Flow of material and information','Seating plan','Bus route','Menu',0])]};
+Object.entries(PQ).forEach(([n,[t,q]])=>{const id='TPL'+n;if(!D.tests.some(x=>x.id===id)){D.tests.push({id,title:t,lvl:'',plt:+n,pass:60,qs:q});ch=1}});
+D.emps.forEach(e=>{if(!e.ind||!e.ind.done)return;if(e.skill>=1&&!e.pl){e.pl=1;e.pld={PL1:(e.lvd&&e.lvd.L2)||t0};ch=1}
+if(!e.pl)return;plT(e.pl).forEach(t=>{if(!D.tra.some(a=>a.emp===e.id&&a.tr===t.id)){D.tra.push({id:'TA'+e.id+t.id,emp:e.id,tr:t.id,status:'Assigned',date:t0,score:null,done:'',cm:''});ch=1}});
+if(e.pl<4){const L=plT(e.pl),T=plTest(e.pl+1);if(T&&L.length&&L.every(t=>trDone(e,t.id))&&!D.asg.some(a=>a.emp===e.id&&a.test===T.id&&(a.status==='Assigned'||a.score>=T.pass))){D.asg.push({id:'A'+e.id+T.id+Date.now(),emp:e.id,test:T.id,status:'Assigned',score:null,date:''});ch=1}}});
+if(ch)save()}
+/* sample progress for the demo people */
+(()=>{if(!nm('E109')||nm('E109').pl)return;const t0=today(),done=(id,tr,d)=>{const a=D.tra.find(x=>x.emp===id&&x.tr===tr);const o={status:'Completed',score:21,done:d,cm:''};if(a)Object.assign(a,o);else D.tra.push({id:'TA'+id+tr,emp:id,tr,date:d,...o})};
+ensurePL();const set=(id,pl,dates)=>{const e=nm(id);if(!e)return;e.pl=pl;e.pld=dates};
+set('E110',1,{PL1:addM(t0,-8)});set('E111',2,{PL1:addM(t0,-14),PL2:addM(t0,-8)});set('E102',2,{PL1:addM(t0,-15),PL2:addM(t0,-9)});set('E113',3,{PL1:addM(t0,-26),PL2:addM(t0,-20),PL3:addM(t0,-8)});set('E112',4,{PL1:addM(t0,-40),PL2:addM(t0,-34),PL3:addM(t0,-22),PL4:addM(t0,-2)});
+['PL1T1','PL1T2'].forEach(t=>done('E109',t,addM(t0,-2)));['PL1T1','PL1T2','PL1T3','PL1T4'].forEach(t=>done('E110',t,addM(t0,-3)));['PL2T1','PL2T2','PL2T3'].forEach(t=>done('E111',t,addM(t0,-1)));
+['E110','E111','E102','E113','E112'].forEach(id=>{const e=nm(id);if(e)plT(1).concat(plT(2),plT(3)).filter(t=>t.pl<e.pl).forEach(t=>done(id,t.id,(e.pld||{})['PL'+(t.pl+1)]||t0))});
+D.asg.push({id:'AE111TPL2',emp:'E111',test:'TPL2',status:'Completed',score:85,date:addM(t0,-8)},{id:'AE112TPL4',emp:'E112',test:'TPL4',status:'Completed',score:92,date:addM(t0,-2)},{id:'AE113TPL3',emp:'E113',test:'TPL3',status:'Completed',score:78,date:addM(t0,-8)});
+ensurePL();save()})();
+ensurePL();
+if(typeof apply==='function'){const AP18=apply;let pt=0;apply=function(c,s){AP18(c,s);if(live){clearTimeout(pt);pt=setTimeout(ensurePL,1500)}}}
+/* tests: moving up a proficiency level */
+const ST18=submitT;submitT=function(){const a=D.asg.find(x=>x.id===taking),t=a&&D.tests.find(x=>x.id===a.test),e=a&&nm(a.emp);ST18();
+if(t&&t.plt&&e&&a.status==='Completed'){if(a.score>=t.pass&&(e.pl||0)===t.plt-1){e.pl=t.plt;e.pld=e.pld||{};e.pld['PL'+t.plt]=today();msg+=` You are now Proficiency Level PL${t.plt}.`}ensurePL();save();R()}};
+/* proficiency card */
+function plCard(e,act){if(!e.pl)return `<div class="card"><h3>Proficiency level</h3><p class="mut">Proficiency levels start automatically once ${esc(e.name.split(' ')[0])} reaches L2. Then PL1 (4 trainings) → test → PL2 (5 trainings) → test → PL3 (5 trainings) → test → PL4 (5 trainings).</p></div>`;
+const st=n=>{const L=plT(n),T=plTest(n+1),dn=L.filter(t=>trDone(e,t.id)).length,reach=(e.pld||{})['PL'+n],cur=e.pl===n,past=e.pl>n,lastA=T&&D.asg.filter(a=>a.emp===e.id&&a.test===T.id).slice(-1)[0];
+const due=n===e.pl?plDue(e):null;
+return `<li class="${past||(n===4&&e.pl===4&&dn===L.length)?'ok2':cur?'cur':''}"><span class="n">${past?'✓':'PL'+n}</span><div><h4>PL${n} · ${L.length} trainings${n<4?' + test':''}</h4><p>${reach?'Reached '+esc(reach)+' · ':''}${dn}/${L.length} trainings done${n>1&&n<=4&&!reach?' · target '+(PLD[n]<12?PLD[n]+' months':PLD[n]===12?'1 year':(PLD[n]/12)+' years')+' after PL'+(n-1):''}</p>
+${cur||past?`<div style="font-size:12.5px;margin:-4px 0 6px">${L.map(t=>`<div>${trDone(e,t.id)?'<span class="ok">✓</span>':'<span class="mut">○</span>'} ${esc(t.title.replace(/^PL\d: /,''))}</div>`).join('')}</div>`:''}
+${n<4&&(cur||past)?`<p>Test for PL${n+1}: ${!T?'not set up':!lastA?(dn<L.length?'opens after all trainings':'assigned soon'):lastA.status==='Assigned'?'assigned, waiting':lastA.score+'% '+(lastA.score>=T.pass?'passed':'failed')}${due?` · <span class="${due.n<0?'od':due.n<=30?'soon':''}">due ${esc(due.d)}${due.n<0?' (overdue '+(-due.n)+' d)':''}</span>`:''}</p>`:''}
+${act&&cur&&n<4&&T&&lastA&&lastA.status==='Completed'&&lastA.score<T.pass?`<button class="ghost" onclick="a1('${e.id}','${T.id}','PL${n+1} retest')">Assign retest</button>`:''}${act&&cur&&n<4&&T&&!lastA&&dn<L.length?`<button class="ghost" onclick="a1('${e.id}','${T.id}','PL${n+1} test')">Assign test now</button>`:''}</div></li>`};
+return `<div class="card"><div class="row" style="justify-content:space-between;margin:0 0 8px"><h3 style="margin:0">Proficiency level</h3><span class="lv" style="background:#efe7ff;color:#6d28d9">PL${e.pl}</span></div><ul class="steps">${[1,2,3,4].map(st).join('')}</ul></div>`}
+const E18=MODS.e360;MODS.e360=()=>{const e=nm(v9e);let h=E18();if(!e)return h;return h.replace(/(<div class="card"><h3>Journey<\/h3><ul class="steps">[\s\S]*?<\/ul><\/div>)<\/div>/,(m0,j)=>'</div><div class="g2">'+j+plCard(e,['admin','trainer'].includes(me.role))+'</div>')};
+function prf(){const e=nm(me.id);return `<span class="sec">My growth</span><h1>My Proficiency</h1><p class="mut" style="margin:0 0 14px">After L2 you grow in skill depth: finish the trainings of your level, then pass the test to move up.</p>`+(e?plCard(e,0):'')}
+/* tracker, reports, tasks */
+TS.prf='Trainings and tests for PL1 to PL4';ICN.prf='<path d="M3 20h18"/><path d="M6 16l4-4 3 3 5-6"/><path d="M15 9h3v3"/>';TCOL.prf='#6d28d9';SK.prf='climb';
+TL.emp[1][1].splice(2,0,['prf','📈','My Proficiency']);MODS.prf=()=>wrapB('prf',prf());
+REP.emp.c.push(['pl','Proficiency level',e=>e.pl?'PL'+e.pl:''],['pld','Next PL due',e=>(plDue(e)||{}).d||'']);
+const TR18=trkB;trkB=function(){return TR18().replace(/v9e='([^']+)';go\('e360'\)"([\s\S]*?)(<span class="lv[^"]*">(?:L\d|Fresher)<\/span>)/g,(m0,id,mid,lv)=>{const e=nm(id);return `v9e='${id}';go('e360')"${mid}${lv}${e?plB(e):''}`})};
+const TK18=tasks;tasks=function(){const L=TK18();if(['admin','trainer'].includes(me.role)){const od=D.emps.filter(e=>{const x=plDue(e);return x&&x.n<0}).length;if(od)L.push({i:'prf',t:od+' proficiency upgrade'+(od>1?'s':'')+' overdue',s:'PL test target date passed',go:'trk',c:'#6d28d9'})}
+if(me.role==='emp'){const e=nm(me.id);if(e&&e.pl){const x=plDue(e);if(x&&x.n<=30)L.push({i:'prf',t:x.l+' due '+(x.n<0?'(overdue)':'in '+x.n+' days'),s:'Finish PL'+e.pl+' trainings and pass the test',go:'prf',c:'#6d28d9'})}}return L};
+/* trainings page and test builder: link to proficiency levels */
+const TN18=MODS.trn;MODS.trn=()=>{let h=TN18();h=h.replace('<select id="ntt"','<select id="npl" style="width:auto"><option value="">Not a PL training</option>'+[1,2,3,4].map(n=>`<option value="${n}">For PL${n}</option>`).join('')+'</select><select id="ntt"');
+return h+`<div class="card"><h3>Proficiency level trainings</h3><p class="mut">Assigned automatically when an employee enters the level. After all trainings of a level, the PL test is assigned.</p><div class="g2">${[1,2,3,4].map(n=>`<div><b>PL${n}</b>${n<4?` <span class="mut">· then ${esc((plTest(n+1)||{}).title||'no test set')}</span>`:''}<ol style="margin:6px 0 0;padding-left:20px">${plT(n).map(t=>`<li>${esc(t.title.replace(/^PL\d: /,''))}</li>`).join('')||'<li class="mut">None yet</li>'}</ol></div>`).join('')}</div></div>`};
+const AT18=addT;addT=function(){const pl=+($('npl')?.value||0),n=D.trs.length;AT18();if(pl&&D.trs.length>n){const t=D.trs[D.trs.length-1];t.pl=pl;t.ord=plT(pl).length;save();ensurePL();R()}};
+const TB18=MODS.tbk;MODS.tbk=()=>{let h=TB18();if(td)h=h.replace('</select></label></div>',`</select></label><label>Proficiency upgrade test<select onchange="td.plt=+this.value||0">${[[0,'Not a PL test'],[2,'Test to reach PL2'],[3,'Test to reach PL3'],[4,'Test to reach PL4']].map(([x,l])=>`<option value="${x}" ${(+td.plt||0)===x?'selected':''}>${l}</option>`).join('')}</select></label></div>`);return h};
+R();
+</script>
+<script>
+/* v19: smaller sizing, required onboarding fields, employee-filled profile with full education, Proficiency Levels as a separate area with demo trainings */
+(()=>{const s=document.createElement('style');s.textContent=`
+body{font-size:13.5px}button{padding:7px 12px;font-size:13.5px}input,select,textarea{font-size:14px;padding:8px 10px}
+.sxh .lgo img{height:34px}.tn button{font-size:13.5px;padding:7px 11px}.wl .w{font-size:13.5px}.ph{width:34px;height:34px}
+.qs button{font-size:12px}.qs button svg{width:19px;height:19px}.qs{grid-template-columns:repeat(auto-fit,minmax(82px,1fr))}
+.hero h1{font-size:23px}.mw h1{font-size:21px!important}.card h3{font-size:15px}.kpi b{font-size:19px}.kpi b.sm{font-size:14px}
+.bnr .bs svg{max-height:100px}.tile{font-size:14px}.tile .ic{width:36px;height:36px}
+.mw h1 .ph{width:46px!important;height:46px!important}
+.edt td,.edt th{padding:5px 6px}.edt select{min-width:118px}.edt select,.edt input{padding:6px 8px}
+.plc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.plx{border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:var(--card);display:flex;flex-direction:column}
+.plx h4{margin:0;padding:10px 12px;color:#fff;font-size:15px;display:flex;justify-content:space-between;align-items:center}.plx .bd{padding:10px 12px;display:grid;gap:6px;font-size:13px}.plx ol{margin:0;padding-left:18px;display:grid;gap:4px}
+.plx li input{padding:4px 6px;font-size:13px;width:100%}.plx .ar{font-size:12px;color:var(--mut)}
+@media (max-width:1000px){.plc{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.plc{grid-template-columns:minmax(0,1fr)}}`;document.head.appendChild(s)})();
+/* 1. onboarding: required fields for the login, the rest is filled by the employee */
+const AE19=addE;addE=function(){const mo=v('mo').replace(/\D/g,'');if(!v('n')||!v('d')||!v('j')||mo.length<10||!v('sp')){msg='Fill the required fields: name, department, date of joining, 10-digit mobile and reporting manager.';return R()}AE19()};
+const AD19=MODS.adm;MODS.adm=()=>AD19().replace('<label>Name<input id="n">','<label>Name *<input id="n">').replace('<label>Department<input id="d">','<label>Department *<input id="d">').replace('<label>Date of joining<input id="j" type="date">','<label>Date of joining *<input id="j" type="date">').replace('<label>Mobile no<input id="mo" type="tel">','<label>Mobile no *<input id="mo" type="tel" placeholder="10 digits">').replace('<label>Reporting manager<select id="sp">','<label>Reporting manager *<select id="sp">').replace('<button onclick="addE()">Add employee</button>','<p class="mut" style="margin:0 0 8px">* Required to create the login. The employee fills photo, date of birth, blood group, education, emergency contact and addresses after first login.</p><button onclick="addE()">Add employee</button>');
+/* 2. education */
+const EDQ=[['x','10th'],['xii','12th'],['dip','Diploma'],['deg','B.Tech / Degree'],['oth','Other (ITI etc.)']];
+const edSum=e=>{const d=e.ed||{};for(const[k,l]of EDQ.slice().reverse()){const q=d[k];if(q&&q.st&&q.st!=='Not done'){const nmx=k==='oth'?(q.sp||'Other'):l+(q.sp?' '+q.sp:'');return q.st==='Pursuing'?nmx+' (pursuing'+(q.sem?', Sem '+q.sem:'')+')':nmx+(q.yr?' ('+q.yr+')':'')}}return ''};
+const edDet=e=>EDQ.map(([k,l])=>{const q=(e.ed||{})[k];if(!q||!q.st)return '';return (k==='oth'?(q.sp||'Other'):l)+': '+q.st+(q.st==='Pursuing'&&q.sem?' Sem '+q.sem:'')+(q.yr?' '+q.yr:'')+(q.pc?' '+q.pc:'')+(q.ins?' '+q.ins:'')}).filter(Boolean).join('; ');
+const edCard=(e,ed)=>{const d=e.ed||{},f=(k,x,ph,w)=>`<input id="ed_${k}_${x}" value="${esc((d[k]||{})[x])}" placeholder="${ph}" ${ed?'':'readonly'} style="min-width:${w||90}px">`;
+return `<div class="card"><h3>Education</h3><p class="mut" style="margin:0 0 8px">Fill every level you have. Choose Pursuing if you are studying now, and pick the semester.</p><div class="sc"><table class="edt"><thead><tr><th>Qualification</th><th>Status</th><th>Board / university / institute</th><th>Stream / branch</th><th>Year</th><th>% or CGPA</th><th>Semester (if pursuing)</th></tr></thead><tbody>${EDQ.map(([k,l])=>{const q=d[k]||{};return `<tr><td><b>${l}</b></td><td><select id="ed_${k}_st" ${ed?'':'disabled'}>${['','Completed','Pursuing','Not done'].map(o=>`<option value="${o}" ${q.st===o?'selected':''}>${o||'Select'}</option>`).join('')}</select></td><td>${f(k,'ins','e.g. CBSE, RTU',150)}</td><td>${f(k,'sp',k==='x'?'-':'e.g. Mechanical',110)}</td><td>${f(k,'yr','2024',70)}</td><td>${f(k,'pc','72%',70)}</td><td><select id="ed_${k}_sem" ${ed?'':'disabled'}><option value="">-</option>${[1,2,3,4,5,6,7,8].map(n=>`<option ${+q.sem===n?'selected':''}>${n}</option>`).join('')}</select></td></tr>`}).join('')}</tbody></table></div></div>`};
+const PFW19=f=>()=>{const id=me.role==='emp'?me.id:v9e,e=nm(id),ed=me.role==='emp'||['admin','trainer'].includes(me.role);let h=f().replace(/<label>Education \/ qualification<input id="pf_edu"[^>]*><\/label>/,'');if(!e)return h;
+h=h.replace('<label>Emergency contact name<input','<label>Emergency contact name *<input').replace('<label>Emergency contact number<input','<label>Emergency contact number *<input').replace('<label>Blood group<select','<label>Blood group *<select').replace('<label>Date of birth<input','<label>Date of birth *<input').replace('<label>Current address<textarea','<label>Current address *<textarea');
+return h.replace('<div class="card"><h3>Work details</h3>',edCard(e,ed)+(ed?`<div class="row" style="margin:-6px 0 14px"><button onclick="pfSave('${e.id}')">Save all details</button></div>`:'')+'<div class="card"><h3>Work details</h3>')};
+MODS.prof=PFW19(MODS.prof);MODS.pf=PFW19(MODS.pf);
+const PS19=pfSave;pfSave=function(id){const e=nm(id);if(e&&$('ed_x_st')){const d={};let bad='';EDQ.forEach(([k,l])=>{const g=x=>($(`ed_${k}_${x}`)?.value||'').trim(),q={st:g('st'),ins:g('ins'),sp:g('sp'),yr:g('yr'),pc:g('pc'),sem:g('sem')};if(q.st==='Pursuing'&&!q.sem)bad=l;if(q.st)d[k]=q});
+if(bad){const t='Choose the semester for '+bad+' (pursuing).',w=document.querySelector('.mw');let m=w&&w.querySelector(':scope>.msg');if(w&&!m){m=document.createElement('div');m.className='msg';w.prepend(m)}if(m)m.textContent=t;scrollTo(0,0);return}e.ed=d;e.edu=edSum(e);e.eddet=edDet(e)}PS19(id)};
+PF.splice(PF.findIndex(x=>x[0]==='edu'),1,['edu','Education']);PCOL.push(['eddet','Education details']);REP.emp.c.push(['edd','Education details',e=>e.eddet||'']);
+const E19=MODS.e360;MODS.e360=()=>{const e=nm(v9e);let h=E19();if(!e||!e.ed)return h;return h.replace(/<dt>Education<\/dt><dd>[^<]*<\/dd>/,EDQ.map(([k,l])=>{const q=e.ed[k];return q&&q.st?`<dt>${k==='oth'?esc(q.sp||'Other'):l}</dt><dd>${esc(q.st)}${q.st==='Pursuing'&&q.sem?' · Sem '+esc(q.sem):''}${q.yr?' · '+esc(q.yr):''}${q.pc?' · '+esc(q.pc):''}</dd>`:''}).join(''))};
+/* employees fill their profile at first login */
+const ESS=e=>!e.dob||!e.blood||!e.emno||!e.cadr||!(e.ed&&e.ed.x&&e.ed.x.st);
+const LG19=login;login=function(){const was=me;const r=LG19();if(!was&&me&&me.role==='emp'){const e=nm(me.id);if(e&&ESS(e)){mod='prof';msg='Welcome! Please complete your profile first: date of birth, blood group, emergency contact, address and education.';R()}}return r};
+/* sample education for demo people */
+(()=>{let ch=0;D.emps.forEach((e,i)=>{if(!e.ed&&/^E1(0[1-9]|1[0-3])$/.test(e.id)){e.ed={x:{st:'Completed',ins:'CBSE',sp:'',yr:'2016',pc:'71%',sem:''},xii:{st:'Completed',ins:'RBSE',sp:'Science',yr:'2018',pc:'68%',sem:''}};if(i%2)e.ed.dip={st:'Completed',ins:'Govt Polytechnic',sp:'Mechanical',yr:'2021',pc:'74%',sem:''};if(i%3===0)e.ed.deg={st:'Pursuing',ins:'RTU (part-time)',sp:'Mechanical',yr:'2028',pc:'',sem:String(1+i%6)};e.edu=edSum(e);e.eddet=edDet(e);ch=1}});if(ch)save()})();
+/* 3. Proficiency Levels: a separate area, demo trainings */
+(()=>{let ch=0;D.trs.forEach(t=>{const m=/^PL(\d)T(\d+)$/.exec(t.id);if(m&&/^PL\d: /.test(t.title)){t.title=`PL${m[1]} Demo Training ${m[2]}`;ch=1}});D.tests.forEach(t=>{if(/^TPL\d$/.test(t.id)&&/Proficiency Test$/.test(t.title)){t.title=`PL${t.plt} Demo Test`;ch=1}});if(ch)save()})();
+const plName=t=>t.title.replace(/^PL\d:\s*/,'');
+let plf=0;
+function plm(){const C=['#7c3aed','#2563eb','#0d9488','#d97706'],E=D.emps.filter(e=>e.pl),L=E.filter(e=>!plf||e.pl===plf),ed=['admin','trainer'].includes(me.role);
+const col=n=>{const T=plT(n),X=plTest(n+1),cnt=E.filter(e=>e.pl===n).length;return `<div class="plx"><h4 style="background:${C[n-1]}">PL${n}<span style="font-size:12px;font-weight:600;opacity:.9">${cnt} employee${cnt===1?'':'s'}</span></h4><div class="bd"><span class="ar">${n===1?'Starts automatically at L2':'Reached after the PL'+n+' test'} · target ${n===1?'—':PLD[n]<12?PLD[n]+' months':PLD[n]===12?'1 year':PLD[n]/12+' years'}${n>1?' after PL'+(n-1):''}</span>
+<b>Trainings (${T.length})</b><ol>${T.map(t=>`<li>${ed?`<div style="display:flex;gap:4px"><input value="${esc(plName(t))}" onchange="plRen('${t.id}',this.value)" aria-label="Training name"><button class="ghost" style="padding:2px 8px" title="Remove" onclick="plDel('${t.id}')">✕</button></div>`:esc(plName(t))}</li>`).join('')||'<li class="mut">None yet</li>'}</ol>
+${ed?`<div style="display:flex;gap:4px"><input id="pla${n}" placeholder="New training" style="padding:5px 8px"><button style="padding:5px 10px" onclick="plAdd(${n})">Add</button></div>`:''}
+${n<4?`<b style="margin-top:4px">Test to reach PL${n+1}</b>${ed?`<select onchange="plSetT(${n+1},this.value)"><option value="">No test</option>${D.tests.map(t=>`<option value="${t.id}" ${+t.plt===n+1?'selected':''}>${esc(t.title)}</option>`).join('')}</select>`:esc((X||{}).title||'No test')}<span class="ar">Pass mark ${(X||{}).pass||60}% · edit questions in Test Builder</span>`:'<b style="margin-top:4px">Top proficiency level</b><span class="ar">Finish all PL4 trainings</span>'}</div></div>`};
+return `<span class="sec">Proficiency</span><h1>Proficiency Levels</h1><p class="mut" style="margin:0 0 12px">A separate track from L1 to L4. After L2, every operating engineer grows from PL1 to PL4: finish the trainings of the level, then pass the test to move up.</p>
+<div class="plc">${[1,2,3,4].map(col).join('')}</div>
+<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between;margin:0 0 8px"><h3 style="margin:0">Employees by proficiency level</h3><div class="row" style="margin:0">${[0,1,2,3,4].map(n=>`<button class="${plf===n?'':'ghost'}" style="padding:5px 10px" onclick="plf=${n};R()">${n?'PL'+n:'All'}</button>`).join('')}</div></div>
+<div class="sc"><table><thead><tr><th>Code</th><th>Name</th><th>Dept</th><th>Level</th><th>PL</th><th>PL since</th><th>Trainings done</th><th>Next PL test</th><th>Due</th><th></th></tr></thead><tbody>${L.map(e=>{const T=plT(e.pl),dn=T.filter(t=>trDone(e,t.id)).length,X=e.pl<4?plTest(e.pl+1):null,a=X&&D.asg.filter(x=>x.emp===e.id&&x.test===X.id).slice(-1)[0],du=plDue(e);
+return `<tr><td>${esc(e.id)}</td><td>${esc(e.name)}</td><td>${esc(e.dept)}</td><td>${lvB(e)}</td><td>${plB(e)}</td><td>${esc((e.pld||{})['PL'+e.pl]||'-')}</td><td class="${dn===T.length?'ok':''}">${dn}/${T.length}</td><td>${!X?(e.pl===4?'Top level':'-'):!a?'After trainings':a.status==='Assigned'?'Assigned':a.score+'% '+(a.score>=X.pass?'Pass':'Fail')}</td><td>${du?`<span class="${du.n<0?'od':du.n<=30?'soon':''}">${esc(du.d)}${du.n<0?' (overdue)':''}</span>`:'-'}</td><td><button class="ghost" style="padding:4px 10px" onclick="v9e='${e.id}';go('e360')">Open</button></td></tr>`}).join('')||'<tr><td colspan="10">No employees at this level yet. Employees enter PL1 when they reach L2.</td></tr>'}</tbody></table></div></div>`}
+function plRen(id,v){const t=D.trs.find(x=>x.id===id),n=v.trim();if(!t||!n)return;t.title='PL'+t.pl+': '+n;save();msg='Training renamed.';R()}
+function plAdd(n){const v0=($('pla'+n)?.value||'').trim();if(!v0){msg='Type the training name.';return R()}const T=plT(n);D.trs.push({id:'PL'+n+'X'+Date.now(),title:'PL'+n+': '+v0,test:'',mode:'Physical',pl:n,ord:(T.length?Math.max(...T.map(t=>t.ord||0)):0)+1});save();ensurePL();msg='Training added to PL'+n+'. It is assigned to everyone at PL'+n+'.';R()}
+function plDel(id){const t=D.trs.find(x=>x.id===id);if(!t)return;if(D.tra.some(a=>a.tr===id&&a.status==='Completed')){msg='Some employees already completed this training, so it cannot be removed. Rename it instead.';return R()}D.tra=D.tra.filter(a=>a.tr!==id);D.trs=D.trs.filter(x=>x.id!==id);save();ensurePL();msg='Training removed.';R()}
+function plSetT(n,id){D.tests.forEach(t=>{if(+t.plt===n)t.plt=0});const t=D.tests.find(x=>x.id===id);if(t)t.plt=n;save();msg=t?`${t.title} is now the test to reach PL${n}.`:`No test set for PL${n}.`;R()}
+/* keep PL trainings out of the normal training lists */
+const plIds=()=>new Set(D.trs.filter(t=>t.pl).map(t=>t.id));
+const noPL=h=>{const S=plIds();return h.replace(/<option value="([^"]+)">[^<]*<\/option>/g,(m0,id)=>S.has(id)?'':m0)};
+const TN19=MODS.trn;MODS.trn=()=>noPL(TN19()).replace(/<div class="card"><h3>Proficiency level trainings<\/h3>[\s\S]*$/,'<div class="card"><h3>Proficiency level trainings</h3><p class="mut">Proficiency trainings (PL1 to PL4) are managed separately.</p><button class="ghost" onclick="go(\'plm\')">Open Proficiency Levels</button></div>');
+const FL19=MODS.flow;MODS.flow=()=>noPL(FL19());
+Object.assign(TS,{plm:'PL1 to PL4 trainings, tests and employees'});ICN.plm=ICN.prf;TCOL.plm='#6d28d9';SK.plm='climb';
+[TL.admin,TL.trainer].forEach(T=>{const g=T.find(x=>/^Training/.test(x[0]));if(g&&!g[1].some(x=>x[0]==='plm'))g[1].splice(2,0,['plm','📈','Proficiency Levels'])});
+MODS.plm=()=>wrapB('plm',plm());
+R();
+</script>
+<script>
 /* Render build: sign-in is checked by the server first; data stays on the server, not in the browser */
 save=function(){diff();return 1};
 (async()=>{const g=await __srv.publicGal();if(g.length&&!me){D.gal=g;galN=-1;galI=-1;try{galFill()}catch(e){}}})();
@@ -1128,5 +1293,8 @@ const o=await r.json();await __srv.start(o.token);LGR()}catch(e){msg='Could not 
 const LOR=logout;logout=function(){try{LOR()}catch(e){}location.reload()};const STR=st;st=function(){STR();stEl.style.display=me?'':'none'};st();const RR=R;R=function(){RR();st()};
 </script>
 </body>
+
+
+
 
 </html>
