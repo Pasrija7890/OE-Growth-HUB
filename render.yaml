@@ -1,0 +1,21 @@
+# Render Blueprint: creates the website and its PostgreSQL database together.
+# "free" plans are good for trying it out. Before real use, change the database plan
+# to basic-256mb (paid) in the Render dashboard: free databases expire after 30 days.
+services:
+  - type: web
+    name: oe-growth-hub
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: oe-growth-hub-db
+          property: connectionString
+      - key: SESSION_SECRET
+        generateValue: true
+databases:
+  - name: oe-growth-hub-db
+    plan: free
